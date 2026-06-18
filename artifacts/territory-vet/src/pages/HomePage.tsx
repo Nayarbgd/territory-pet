@@ -118,23 +118,29 @@ export default function HomePage() {
 
               {/* RIGHT: Dog image — bottom-aligned, flush */}
               <div className="hidden lg:flex items-end justify-end h-full relative overflow-hidden">
-                <img
-                  src="/hero-dog.png"
-                  alt="Happy dog at Territory Pet Clinic Dubai"
-                  className="w-full max-w-[520px] object-contain object-bottom select-none relative z-0"
-                  style={{
-                    maxHeight: "82vh",
-                    maskImage: "linear-gradient(to left, black 55%, transparent 100%), linear-gradient(to bottom, black 75%, transparent 100%)",
-                    maskComposite: "intersect",
-                    WebkitMaskImage: "linear-gradient(to left, black 55%, transparent 100%), linear-gradient(to bottom, black 75%, transparent 100%)",
-                    WebkitMaskComposite: "source-in",
-                  }}
-                />
-                {/* Extra left edge gradient for extra blending */}
-                <div
-                  className="absolute left-0 top-0 bottom-0 w-56 z-10 pointer-events-none"
-                  style={{ background: "linear-gradient(to right, hsl(220 52% 11%) 30%, transparent 100%)" }}
-                />
+                <div className="relative overflow-hidden w-full max-w-[520px]" style={{ height: "82vh" }}>
+                  <img
+                    src="/hero-dog.png"
+                    alt="Happy dog at Territory Pet Clinic Dubai"
+                    className="w-full h-full select-none"
+                    style={{
+                      objectFit: 'cover',
+                      objectPosition: 'center top',
+                      WebkitMaskImage: 'radial-gradient(ellipse 55% 70% at 60% 55%, black 30%, transparent 70%)',
+                      maskImage: 'radial-gradient(ellipse 55% 70% at 60% 55%, black 30%, transparent 70%)',
+                    }}
+                  />
+                  {/* Left edge blend */}
+                  <div
+                    className="absolute inset-y-0 left-0 w-2/5 pointer-events-none z-10"
+                    style={{ background: 'linear-gradient(to right, #0D1F1A 0%, transparent 100%)' }}
+                  />
+                  {/* Bottom edge blend */}
+                  <div
+                    className="absolute inset-x-0 bottom-0 h-1/4 pointer-events-none z-10"
+                    style={{ background: 'linear-gradient(to top, #0D1F1A 0%, transparent 100%)' }}
+                  />
+                </div>
               </div>
             </div>
           </div>
