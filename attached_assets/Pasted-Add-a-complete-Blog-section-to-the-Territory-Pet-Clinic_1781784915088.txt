@@ -1,0 +1,229 @@
+Add a complete Blog section to the Territory Pet Clinic website using MDX for content management. This adds a new /blog route to the site with SEO-optimized articles targeting Dubai pet owners.
+
+---
+
+## STEP 1: Install required dependencies
+
+Run:
+npm install next-mdx-remote gray-matter reading-time
+
+---
+
+## STEP 2: File structure to create
+
+/posts/                          ← all blog posts live here as .md files
+/app/blog/page.tsx               ← blog listing page
+/app/blog/[slug]/page.tsx        ← individual post page
+/components/BlogCard.tsx         ← card component for listing page
+/lib/posts.ts                    ← utility functions to read MDX files
+
+---
+
+## STEP 3: Create /lib/posts.ts
+
+This file reads all .md files from /posts, parses frontmatter (title, date, description, slug, tags), and returns them sorted by date descending. Export two functions:
+- getAllPosts() — returns array of all post metadata
+- getPostBySlug(slug) — returns full content + metadata for one post
+
+Use 'fs' and 'path' modules (Node.js only — this runs at build time via generateStaticParams, never in the browser).
+Use gray-matter to parse frontmatter.
+Use reading-time to calculate estimated read time per post.
+
+---
+
+## STEP 4: Create /app/blog/[slug]/page.tsx
+
+- Use generateStaticParams to pre-render all posts at build time (fully static — best for SEO and performance)
+- Use generateMetadata to output unique <title> and <meta name="description"> per post from frontmatter
+- Render MDX content using next-mdx-remote/rsc
+- Layout: centered, max-w-3xl, generous padding
+- Post header: tag pill (accent teal) + headline (DM Serif text-4xl) + date + reading time
+- Body: styled prose — headings in DM Serif, body in Inter, links in accent teal, bullet points clean
+- Bottom of post: CTA banner — "Have questions about your pet's health? Talk to our team." + WhatsApp button linking to: https://wa.me/971561104747?text=Hi%20%F0%9F%90%BE%20I%20have%20a%20question%20about%20my%20pet.%20Can%20you%20help%20me%3F
+- Add breadcrumb above post: Home → Blog → [Post Title]
+
+---
+
+## STEP 5: Create /app/blog/page.tsx
+
+- generateMetadata: title="Pet Care Blog | Territory — A Pet Clinic Dubai", description="Expert advice on pet health, vaccinations, nutrition and care for pet owners in Dubai."
+- Hero section (light, no image): eyebrow "Pet Care Blog" + headline "Advice From Our Vets" + subtitle "Practical guides and expert tips for pet owners in Dubai."
+- Grid of BlogCard components: 3 columns desktop, 2 tablet, 1 mobile
+- Each BlogCard shows: tag, title, description excerpt, date, reading time, "Read More →" link
+- Sort posts by date, newest first
+
+---
+
+## STEP 6: Create /components/BlogCard.tsx
+
+Card style matching site design:
+- bg-white rounded-2xl shadow-sm p-6 hover:shadow-md transition
+- Tag pill: bg-[#E8F5F1] text-[#1A6B5A] text-xs rounded-full px-3 py-1
+- Title: DM Serif text-xl text-[#0D1F1A] mt-3
+- Excerpt: Inter text-sm text-[#4A6560] mt-2 line-clamp-3
+- Footer row: date + reading time in text-xs text-[#4A6560] + "Read More →" in accent teal
+
+---
+
+## STEP 7: Add navbar link
+
+Add "BLOG" to the navbar between SERVICES and ABOUT on both desktop and mobile drawer.
+
+---
+
+## STEP 8: Add footer link
+
+Add "Blog" to the footer links section.
+
+---
+
+## STEP 9: Create the 5 blog posts
+
+Create these files in /posts/ with full article content:
+
+---
+
+### POST 1: /posts/pet-vaccination-guide-dubai.md
+
+---
+title: "The Complete Pet Vaccination Guide for Dubai Pet Owners"
+date: "2026-05-15"
+description: "Everything you need to know about vaccinating your dog or cat in Dubai — which vaccines are required, when to get them, and how to stay compliant with UAE regulations."
+tags: ["Vaccinations", "Dogs", "Cats"]
+---
+
+Write a full 600-700 word article covering:
+- Why vaccinations matter (disease prevention, UAE travel requirements)
+- Core vaccines for dogs in Dubai: Rabies (legally required), DHPP (Distemper, Hepatitis, Parvovirus, Parainfluenza), Bordetella
+- Core vaccines for cats in Dubai: Rabies, FVRCP (Feline Viral Rhinotracheitis, Calicivirus, Panleukopenia)
+- Puppy and kitten vaccination schedules (first shots at 6-8 weeks, boosters, annual)
+- Dubai-specific note: Rabies vaccination is mandatory for dogs and required for pet travel certificates
+- How Territory handles vaccinations (tailored schedule, health check before every vaccine)
+- Closing CTA: book a vaccination appointment via WhatsApp
+
+SEO target keywords to use naturally: "pet vaccination Dubai", "dog vaccines Dubai", "cat vaccination schedule UAE", "rabies vaccine dog Dubai"
+
+---
+
+### POST 2: /posts/exotic-pets-vet-dubai.md
+
+---
+title: "Exotic Pets in Dubai: What You Need to Know Before and After Buying"
+date: "2026-04-28"
+description: "Rabbits, birds, reptiles, guinea pigs — exotic pets are popular in Dubai. Here's what every owner needs to know about their care, legality, and veterinary needs in the UAE."
+tags: ["Exotic Pets", "Pet Care", "Dubai"]
+---
+
+Write a full 600-700 word article covering:
+- Which exotic pets are legal in Dubai and which are banned (no big cats, no venomous reptiles)
+- Most popular legal exotic pets in Dubai: rabbits, hamsters, guinea pigs, parrots, cockatiels, bearded dragons, leopard geckos, tortoises
+- Why exotic pets need specialist vets — different physiology, different nutrition, different stress responses than cats and dogs
+- Key health issues per animal:
+  - Rabbits: GI stasis, dental problems
+  - Birds: respiratory infections, feather plucking
+  - Reptiles: metabolic bone disease, UV lighting requirements
+- Dubai climate challenges: heat stress in summer, air conditioning dryness
+- What to bring to your first exotic pet vet visit
+- Territory's experience with exotic pets in JVC
+- CTA: book an exotic pet consultation
+
+SEO target keywords: "exotic pet vet Dubai", "rabbit vet Dubai", "bird vet JVC", "reptile vet UAE", "exotic animal clinic Dubai"
+
+---
+
+### POST 3: /posts/pet-emergency-signs-dubai.md
+
+---
+title: "10 Signs Your Pet Needs Emergency Veterinary Care Right Now"
+date: "2026-04-10"
+description: "Don't wait and see. These 10 warning signs in dogs and cats mean you need to get to a vet immediately — or call for an emergency house call in Dubai."
+tags: ["Emergency", "Pet Health", "Dogs", "Cats"]
+---
+
+Write a full 600-700 word article covering:
+- Opening: emergencies are stressful but knowing the signs saves lives
+- 10 emergency signs (numbered list, each with 2-3 sentence explanation):
+  1. Difficulty breathing or open-mouth breathing in cats
+  2. Collapse or inability to stand
+  3. Seizures lasting more than 2 minutes
+  4. Suspected toxic ingestion (chocolate, grapes, xylitol, household chemicals)
+  5. Bloated or distended abdomen (especially in large dogs — GDV)
+  6. Uncontrolled bleeding
+  7. Loss of consciousness or extreme lethargy
+  8. Urinary blockage (especially male cats straining in litter box)
+  9. Eye injuries or sudden vision loss
+  10. Difficulty giving birth (more than 2 hours between puppies/kittens)
+- Dubai-specific note: heat stroke in summer — signs and first aid steps before reaching the vet
+- What to do while getting to the vet: stay calm, don't feed or give water, call ahead
+- Territory emergency line: call +971 56 110 4747 or WhatsApp immediately
+- CTA: save our number now before you need it
+
+SEO target keywords: "pet emergency Dubai", "emergency vet JVC", "dog emergency signs", "cat emergency Dubai", "24 hour vet Dubai"
+
+---
+
+### POST 4: /posts/house-call-vet-dubai.md
+
+---
+title: "House Call Vets in Dubai: When It Makes Sense and How It Works"
+date: "2026-03-22"
+description: "Stressed cat that hates the carrier? Large dog that's hard to transport? A house call vet in Dubai could be the answer. Here's how it works at Territory."
+tags: ["House Calls", "Pet Care", "Dubai"]
+---
+
+Write a full 600-700 word article covering:
+- What is a house call vet visit and what can be done at home
+- Best candidates for house calls:
+  - Cats with severe travel anxiety
+  - Large or heavy dogs
+  - Multi-pet households (vaccinating 3+ pets at once)
+  - Elderly or terminally ill pets who should not be stressed
+  - Busy owners in areas like Dubai Marina, JLT, Downtown, Jumeirah
+- What CAN be done at home: wellness checks, vaccinations, blood draws, minor wound care, end-of-life care
+- What CANNOT be done at home: surgery, X-rays, emergency procedures requiring equipment
+- How to prepare for a house call: clear a space, have records ready, keep other pets separated
+- Territory's house call service: areas covered in Dubai, how to book via WhatsApp
+- Cost comparison: house call vs clinic visit — worth it for the right situation
+- CTA: book a house call via WhatsApp
+
+SEO target keywords: "house call vet Dubai", "mobile vet Dubai", "vet home visit Dubai", "mobile veterinarian UAE", "vet that comes to your home Dubai"
+
+---
+
+### POST 5: /posts/moving-to-dubai-with-pets.md
+
+---
+title: "Moving to Dubai With Your Pet: The Complete Import Guide"
+date: "2026-03-05"
+description: "Relocating to Dubai with a dog, cat, or exotic pet? Here's the complete step-by-step guide to UAE pet import requirements, microchipping, health certificates, and what to do when you arrive."
+tags: ["Travel", "Pet Import", "Dubai", "UAE"]
+---
+
+Write a full 600-700 word article covering:
+- Overview: UAE has strict pet import rules but it's very manageable with the right prep
+- Step-by-step import process:
+  1. Microchip (ISO 11784/11785 standard — must be done BEFORE rabies vaccine)
+  2. Rabies vaccination (must be after microchip, at least 21 days before travel for EU/UK rules)
+  3. Health certificate from a government-accredited vet in the country of origin (within 10 days of travel)
+  4. Import permit from Dubai Municipality (required for dogs)
+  5. Approved airlines and pet-in-cabin vs cargo rules
+  6. Arrival at Dubai airport: inspection at the animal reception area
+- Banned breeds in Dubai (American Pit Bull, Rottweiler, Japanese Tosa, Dogo Argentino, Fila Brasileiro and others)
+- What to do in the first week after arrival: register your pet with Dubai Municipality, find a local vet, update vaccinations if needed
+- Relocating within UAE or to another country: export health certificate and travel certificate from a UAE-licensed vet
+- How Territory can help: travel certificates, health checks, microchipping, vaccination records
+- CTA: contact us before your move — we help with all documentation
+
+SEO target keywords: "moving to Dubai with a dog", "pet import Dubai", "UAE pet import requirements", "bring cat to Dubai", "pet travel certificate UAE", "Dubai Municipality pet registration"
+
+---
+
+## STEP 10: Final checks
+
+- Run npm run build — must pass with zero errors
+- Confirm /blog loads and shows all 5 post cards
+- Confirm each individual post page renders with correct title, content, and CTA
+- Confirm generateStaticParams exports all 5 slugs correctly
+- Confirm each post page has unique <title> and <meta description> in the HTML head
+- Confirm "BLOG" appears in navbar on desktop and mobile
+- Confirm no console errors
