@@ -117,30 +117,18 @@ export default function HomePage() {
               </div>
 
               {/* RIGHT: Dog image — bottom-aligned, flush */}
-              <div className="hidden lg:flex items-end justify-end h-full relative overflow-hidden">
-                <div className="relative overflow-hidden w-full max-w-[520px]" style={{ height: "82vh" }}>
-                  <img
-                    src="/hero-dog.png"
-                    alt="Happy dog at Territory Pet Clinic Dubai"
-                    className="w-full h-full select-none"
-                    style={{
-                      objectFit: 'cover',
-                      objectPosition: 'center top',
-                      WebkitMaskImage: 'radial-gradient(ellipse 55% 70% at 60% 55%, black 30%, transparent 70%)',
-                      maskImage: 'radial-gradient(ellipse 55% 70% at 60% 55%, black 30%, transparent 70%)',
-                    }}
-                  />
-                  {/* Left edge blend */}
-                  <div
-                    className="absolute inset-y-0 left-0 w-2/5 pointer-events-none z-10"
-                    style={{ background: 'linear-gradient(to right, #0D1F1A 0%, transparent 100%)' }}
-                  />
-                  {/* Bottom edge blend */}
-                  <div
-                    className="absolute inset-x-0 bottom-0 h-1/4 pointer-events-none z-10"
-                    style={{ background: 'linear-gradient(to top, #0D1F1A 0%, transparent 100%)' }}
-                  />
-                </div>
+              <div className="hidden lg:flex items-end justify-center h-full relative overflow-hidden">
+                <img
+                  src="/hero-dog.png"
+                  alt="Happy dog at Territory Pet Clinic Dubai"
+                  className="select-none relative z-0"
+                  style={{
+                    maxHeight: "82vh",
+                    width: "auto",
+                    objectFit: "contain",
+                    objectPosition: "center bottom",
+                  }}
+                />
               </div>
             </div>
           </div>
