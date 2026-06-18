@@ -67,7 +67,7 @@ export default function HomePage() {
 
             <div className="hidden lg:block relative h-[600px] w-full rounded-2xl overflow-hidden shadow-2xl">
               <img 
-                src="https://placehold.co/600x700/1A6B5A/E8F5F1?text=Territory" 
+                src="https://placehold.co/600x700/1A6FA0/E6F2FA?text=Territory" 
                 alt="Veterinarian examining a dog at Territory Pet Clinic"
                 className="absolute inset-0 w-full h-full object-cover"
               />

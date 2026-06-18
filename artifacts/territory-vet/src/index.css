@@ -106,54 +106,54 @@
   --elevate-1: rgba(0,0,0, .03);
   --elevate-2: rgba(0,0,0, .08);
 
-  --background: 140 10% 97%;
-  --foreground: 163 41% 9%;
-  --border: 164 22% 89%;
+  --background: 210 30% 97%;
+  --foreground: 220 52% 11%;
+  --border: 210 38% 89%;
   --card: 0 0% 100%;
-  --card-foreground: 163 41% 9%;
-  --card-border: 164 22% 89%;
-  --sidebar: 140 10% 97%;
-  --sidebar-foreground: 163 41% 9%;
-  --sidebar-border: 164 22% 89%;
-  --sidebar-primary: 167 61% 26%;
+  --card-foreground: 220 52% 11%;
+  --card-border: 210 38% 89%;
+  --sidebar: 210 30% 97%;
+  --sidebar-foreground: 220 52% 11%;
+  --sidebar-border: 210 38% 89%;
+  --sidebar-primary: 205 72% 36%;
   --sidebar-primary-foreground: 0 0% 100%;
-  --sidebar-accent: 161 43% 94%;
-  --sidebar-accent-foreground: 167 61% 26%;
-  --sidebar-ring: 167 61% 26%;
+  --sidebar-accent: 205 72% 94%;
+  --sidebar-accent-foreground: 205 72% 36%;
+  --sidebar-ring: 205 72% 36%;
   --popover: 0 0% 100%;
-  --popover-foreground: 163 41% 9%;
-  --popover-border: 164 22% 89%;
-  --primary: 167 61% 26%;
+  --popover-foreground: 220 52% 11%;
+  --popover-border: 210 38% 89%;
+  --primary: 205 72% 36%;
   --primary-foreground: 0 0% 100%;
-  --secondary: 161 43% 94%;
-  --secondary-foreground: 167 61% 26%;
-  --muted: 161 43% 94%;
-  --muted-foreground: 169 16% 34%;
-  --accent: 161 43% 94%;
-  --accent-foreground: 167 61% 26%;
+  --secondary: 205 72% 94%;
+  --secondary-foreground: 205 72% 36%;
+  --muted: 205 72% 94%;
+  --muted-foreground: 215 25% 38%;
+  --accent: 205 72% 94%;
+  --accent-foreground: 205 72% 36%;
   --destructive: 0 84.2% 60.2%;
   --destructive-foreground: 0 0% 100%;
-  --input: 164 22% 89%;
-  --ring: 167 61% 26%;
+  --input: 210 38% 89%;
+  --ring: 205 72% 36%;
   
-  --chart-1: 167 61% 26%;
+  --chart-1: 205 72% 36%;
   --chart-2: 41 100% 47%;
-  --chart-3: 169 16% 34%;
-  --chart-4: 161 43% 94%;
-  --chart-5: 163 41% 9%;
+  --chart-3: 215 25% 38%;
+  --chart-4: 205 72% 94%;
+  --chart-5: 220 52% 11%;
 
   --app-font-sans: 'Inter', sans-serif;
   --app-font-serif: 'DM Serif Display', serif;
   --app-font-mono: Menlo, monospace;
   --radius: .5rem; /* 8px */
-  --shadow-2xs: 0px 2px 0px 0px hsl(167 61% 26% / 0.05);
-  --shadow-xs: 0px 2px 0px 0px hsl(167 61% 26% / 0.05);
-  --shadow-sm: 0px 2px 0px 0px hsl(167 61% 26% / 0.05), 0px 1px 2px -1px hsl(167 61% 26% / 0.05);
-  --shadow: 0px 2px 0px 0px hsl(167 61% 26% / 0.05), 0px 1px 2px -1px hsl(167 61% 26% / 0.05);
-  --shadow-md: 0px 2px 0px 0px hsl(167 61% 26% / 0.05), 0px 2px 4px -1px hsl(167 61% 26% / 0.05);
-  --shadow-lg: 0px 2px 0px 0px hsl(167 61% 26% / 0.05), 0px 4px 6px -1px hsl(167 61% 26% / 0.05);
-  --shadow-xl: 0px 2px 0px 0px hsl(167 61% 26% / 0.05), 0px 8px 10px -1px hsl(167 61% 26% / 0.05);
-  --shadow-2xl: 0px 2px 0px 0px hsl(167 61% 26% / 0.05);
+  --shadow-2xs: 0px 2px 0px 0px hsl(205 72% 36% / 0.05);
+  --shadow-xs: 0px 2px 0px 0px hsl(205 72% 36% / 0.05);
+  --shadow-sm: 0px 2px 0px 0px hsl(205 72% 36% / 0.05), 0px 1px 2px -1px hsl(205 72% 36% / 0.05);
+  --shadow: 0px 2px 0px 0px hsl(205 72% 36% / 0.05), 0px 1px 2px -1px hsl(205 72% 36% / 0.05);
+  --shadow-md: 0px 2px 0px 0px hsl(205 72% 36% / 0.05), 0px 2px 4px -1px hsl(205 72% 36% / 0.05);
+  --shadow-lg: 0px 2px 0px 0px hsl(205 72% 36% / 0.05), 0px 4px 6px -1px hsl(205 72% 36% / 0.05);
+  --shadow-xl: 0px 2px 0px 0px hsl(205 72% 36% / 0.05), 0px 8px 10px -1px hsl(205 72% 36% / 0.05);
+  --shadow-2xl: 0px 2px 0px 0px hsl(205 72% 36% / 0.05);
   --tracking-normal: 0em;
   --spacing: 0.25rem;
 
@@ -198,55 +198,60 @@
   --elevate-1: rgba(255,255,255, .04);
   --elevate-2: rgba(255,255,255, .09);
 
-  --background: 163 41% 9%;
-  --foreground: 140 10% 97%;
-  --border: 169 16% 34%;
-  --card: 163 41% 9%;
-  --card-foreground: 140 10% 97%;
-  --card-border: 169 16% 34%;
-  --sidebar: 163 41% 9%;
-  --sidebar-foreground: 140 10% 97%;
-  --sidebar-border: 169 16% 34%;
-  --sidebar-primary: 167 61% 26%;
+  --background: 220 52% 11%;
+  --foreground: 210 30% 97%;
+  --border: 215 25% 38%;
+  --card: 220 52% 11%;
+  --card-foreground: 210 30% 97%;
+  --card-border: 215 25% 38%;
+  --sidebar: 220 52% 11%;
+  --sidebar-foreground: 210 30% 97%;
+  --sidebar-border: 215 25% 38%;
+  --sidebar-primary: 205 72% 36%;
   --sidebar-primary-foreground: 0 0% 100%;
-  --sidebar-accent: 169 16% 34%;
-  --sidebar-accent-foreground: 140 10% 97%;
-  --sidebar-ring: 167 61% 26%;
-  --popover: 163 41% 9%;
-  --popover-foreground: 140 10% 97%;
-  --popover-border: 169 16% 34%;
-  --primary: 167 61% 26%;
+  --sidebar-accent: 215 25% 38%;
+  --sidebar-accent-foreground: 210 30% 97%;
+  --sidebar-ring: 205 72% 36%;
+  --popover: 220 52% 11%;
+  --popover-foreground: 210 30% 97%;
+  --popover-border: 215 25% 38%;
+  --primary: 205 72% 36%;
   --primary-foreground: 0 0% 100%;
-  --secondary: 169 16% 34%;
-  --secondary-foreground: 140 10% 97%;
-  --muted: 169 16% 34%;
-  --muted-foreground: 140 10% 97%;
-  --accent: 169 16% 34%;
-  --accent-foreground: 140 10% 97%;
+  --secondary: 215 25% 38%;
+  --secondary-foreground: 210 30% 97%;
+  --muted: 215 25% 38%;
+  --muted-foreground: 210 30% 97%;
+  --accent: 215 25% 38%;
+  --accent-foreground: 210 30% 97%;
   --destructive: 0 62.8% 30.6%;
-  --destructive-foreground: 140 10% 97%;
+  --destructive-foreground: 210 30% 97%;
   
-  --input: 169 16% 34%;
-  --ring: 167 61% 26%;
-  --chart-1: 167 61% 26%;
+  --input: 215 25% 38%;
+  --ring: 205 72% 36%;
+  --chart-1: 205 72% 36%;
   --chart-2: 41 100% 47%;
-  --chart-3: 169 16% 34%;
-  --chart-4: 161 43% 94%;
-  --chart-5: 163 41% 9%;
+  --chart-3: 215 25% 38%;
+  --chart-4: 205 72% 94%;
+  --chart-5: 220 52% 11%;
 
-  --shadow-2xs: 0px 2px 0px 0px hsl(163 41% 9% / 0.00);
-  --shadow-xs: 0px 2px 0px 0px hsl(163 41% 9% / 0.00);
-  --shadow-sm: 0px 2px 0px 0px hsl(163 41% 9% / 0.00), 0px 1px 2px -1px hsl(163 41% 9% / 0.00);
-  --shadow: 0px 2px 0px 0px hsl(163 41% 9% / 0.00), 0px 1px 2px -1px hsl(163 41% 9% / 0.00);
-  --shadow-md: 0px 2px 0px 0px hsl(163 41% 9% / 0.00), 0px 2px 4px -1px hsl(163 41% 9% / 0.00);
-  --shadow-lg: 0px 2px 0px 0px hsl(163 41% 9% / 0.00), 0px 4px 6px -1px hsl(163 41% 9% / 0.00);
-  --shadow-xl: 0px 2px 0px 0px hsl(163 41% 9% / 0.00), 0px 8px 10px -1px hsl(163 41% 9% / 0.00);
-  --shadow-2xl: 0px 2px 0px 0px hsl(163 41% 9% / 0.00);
+  --shadow-2xs: 0px 2px 0px 0px hsl(220 52% 11% / 0.00);
+  --shadow-xs: 0px 2px 0px 0px hsl(220 52% 11% / 0.00);
+  --shadow-sm: 0px 2px 0px 0px hsl(220 52% 11% / 0.00), 0px 1px 2px -1px hsl(220 52% 11% / 0.00);
+  --shadow: 0px 2px 0px 0px hsl(220 52% 11% / 0.00), 0px 1px 2px -1px hsl(220 52% 11% / 0.00);
+  --shadow-md: 0px 2px 0px 0px hsl(220 52% 11% / 0.00), 0px 2px 4px -1px hsl(220 52% 11% / 0.00);
+  --shadow-lg: 0px 2px 0px 0px hsl(220 52% 11% / 0.00), 0px 4px 6px -1px hsl(220 52% 11% / 0.00);
+  --shadow-xl: 0px 2px 0px 0px hsl(220 52% 11% / 0.00), 0px 8px 10px -1px hsl(220 52% 11% / 0.00);
+  --shadow-2xl: 0px 2px 0px 0px hsl(220 52% 11% / 0.00);
 
 }
 
 .bg-paw-pattern {
-  background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M22.8 17.5c2.3 0 4.1 2 4.1 4.5s-1.8 4.5-4.1 4.5-4.1-2-4.1-4.5 1.8-4.5 4.1-4.5zm-5.6 0c-2.3 0-4.1 2-4.1 4.5s1.8 4.5 4.1 4.5 4.1-2 4.1-4.5-1.8-4.5-4.1-4.5zm2.8-8.2c2.8 0 5.1 2.5 5.1 5.6s-2.3 5.6-5.1 5.6-5.1-2.5-5.1-5.6 2.3-5.6 5.1-5.6zm10.2 4.5c1.8 0 3.3 1.6 3.3 3.6s-1.5 3.6-3.3 3.6-3.3-1.6-3.3-3.6 1.5-3.6 3.3-3.6zm-20.4 0c1.8 0 3.3 1.6 3.3 3.6s-1.5 3.6-3.3 3.6-3.3-1.6-3.3-3.6 1.5-3.6 3.3-3.6z' fill='%23F7F9F8' fill-opacity='0.04' fill-rule='evenodd'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M22.8 17.5c2.3 0 4.1 2 4.1 4.5s-1.8 4.5-4.1 4.5-4.1-2-4.1-4.5 1.8-4.5 4.1-4.5zm-5.6 0c-2.3 0-4.1 2-4.1 4.5s1.8 4.5 4.1 4.5 4.1-2 4.1-4.5-1.8-4.5-4.1-4.5zm2.8-8.2c2.8 0 5.1 2.5 5.1 5.6s-2.3 5.6-5.1 5.6-5.1-2.5-5.1-5.6 2.3-5.6 5.1-5.6zm10.2 4.5c1.8 0 3.3 1.6 3.3 3.6s-1.5 3.6-3.3 3.6-3.3-1.6-3.3-3.6 1.5-3.6 3.3-3.6zm-20.4 0c1.8 0 3.3 1.6 3.3 3.6s-1.5 3.6-3.3 3.6-3.3-1.6-3.3-3.6 1.5-3.6 3.3-3.6z' fill='%23F7F9FC' fill-opacity='0.04' fill-rule='evenodd'/%3E%3C/svg%3E");
+}
+
+@keyframes whatsapp-float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
 }
 
 @layer base {

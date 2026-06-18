@@ -44,6 +44,7 @@ function WhatsAppButton() {
         fontFamily: "'Inter', sans-serif",
         fontWeight: 600,
         fontSize: "14px",
+        animation: "whatsapp-float 3s ease-in-out infinite",
         transition: "all 0.3s cubic-bezier(0.34,1.56,0.64,1)",
         whiteSpace: "nowrap",
         overflow: "hidden",
