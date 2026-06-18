@@ -20,6 +20,8 @@ import {
   ArrowRight
 } from "lucide-react";
 
+const WA_URL = "https://wa.me/971561104747?text=" + encodeURIComponent("Hi! 👋 I'd like to book a consultation at Territory — A Pet Clinic. Can you help me?");
+
 export default function HomePage() {
   return (
     <div className="min-h-[100dvh] flex flex-col">
@@ -47,11 +49,11 @@ export default function HomePage() {
               </p>
               
               <div className="flex flex-col sm:flex-row items-center gap-4 justify-center lg:justify-start mb-12">
-                <Link href="/contact" className="w-full sm:w-auto">
+                <a href={WA_URL} target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto">
                   <Button className="w-full rounded-full px-8 py-6 bg-primary hover:bg-primary/90 text-white font-medium text-lg border-2 border-primary">
                     Book a Consultation
                   </Button>
-                </Link>
+                </a>
                 <Link href="/services" className="w-full sm:w-auto">
                   <Button variant="outline" className="w-full rounded-full px-8 py-6 bg-transparent hover:bg-white/10 text-white border-2 border-white/30 font-medium text-lg">
                     Our Services

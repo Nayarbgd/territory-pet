@@ -3,6 +3,8 @@ import { Link, useLocation } from "wouter";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
+const WA_URL = "https://wa.me/971561104747?text=" + encodeURIComponent("Hi! 👋 I'd like to book a consultation at Territory — A Pet Clinic. Can you help me?");
+
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -66,11 +68,11 @@ export function Navbar() {
                 </Link>
               ))}
             </div>
-            <Link href="/contact">
+            <a href={WA_URL} target="_blank" rel="noopener noreferrer">
               <Button className="rounded-full px-6 bg-primary hover:bg-primary/90 text-white font-medium">
                 Book a Consultation
               </Button>
-            </Link>
+            </a>
           </div>
 
           {/* Mobile Menu Toggle */}
@@ -99,11 +101,11 @@ export function Navbar() {
                 {link.label}
               </Link>
             ))}
-            <Link href="/contact" className="w-full">
+            <a href={WA_URL} target="_blank" rel="noopener noreferrer" className="w-full">
               <Button className="w-full rounded-full py-6 bg-primary hover:bg-primary/90 text-white font-medium text-lg">
                 Book a Consultation
               </Button>
-            </Link>
+            </a>
           </div>
         </div>
       )}
