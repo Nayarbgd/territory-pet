@@ -1,0 +1,74 @@
+I'm uploading a new hero image: a high-quality photo of a dog with a clean white/light background. Save it to /public/hero-dog.png (or whatever format it is).
+
+Redesign the homepage hero section to match the editorial layout shown below. Keep the existing blue color palette — do not change the site colors.
+
+---
+
+## HERO SECTION REDESIGN
+
+### Layout
+Two-column split on desktop:
+- LEFT column (55%): all text content, left-aligned, vertically centered
+- RIGHT column (45%): the dog image, no background, flush to the right edge of the viewport, bottom-aligned so the dog appears to "stand" on the bottom of the hero
+
+The hero background stays the current dark blue (#0D1F1A or whatever is currently set).
+
+### Top bar inside the hero (above the headline)
+Add a small info strip at the very top of the LEFT column with two items separated by a vertical divider:
+- Location text: "Reef Residence – JVC, Dubai"
+- Phone (clickable tel: link): "+971 56 110 4747"
+Both in Inter text-sm, text-white/70. No background, just inline text.
+
+### Headline
+Change the headline to two lines:
+Line 1: "Expert Care." — in DM Serif, text-white, normal weight
+Line 2: "Happy Pets." — in DM Serif, same size, color: #F0A500 (amber/gold)
+
+Both lines large: text-5xl md:text-7xl. The color contrast between white and gold makes the two lines feel like a call and response.
+
+### Subheadline
+Keep as: "Professional pet care in Dubai with a personal touch. Because they deserve the best."
+Inter, text-lg, text-white/70
+
+### Three mini trust icons (below subheadline, above CTAs)
+Three items in a row, each with a small lucide icon + label below it, no background:
+- Stethoscope icon → "Experienced Veterinarians"
+- Heart icon → "Compassionate Care"  
+- Building2 icon → "Modern Facilities"
+Icon color: white/60. Label: Inter text-xs text-white/60. Gap between items: gap-8.
+
+### CTA buttons
+Keep existing buttons: "Book a Consultation" (primary) + "Our Services" (secondary)
+Keep existing WhatsApp behavior on "Book a Consultation"
+
+### Bottom services strip
+Add a full-width dark pill/bar at the very bottom of the hero section (overlapping slightly into the next section, like a floating bar). Background: rgba(0,0,0,0.4) with backdrop-blur-sm. Rounded-full on desktop, rounded-2xl on mobile.
+
+Six items inside it, evenly spaced, each with a small lucide icon + label:
+1. ClipboardList → "Wellness Exams"
+2. Shield → "Vaccinations & Preventive Care"
+3. FlaskConical → "Diagnostics & Lab Work"
+4. Smile → "Dental Care"
+5. Scissors → "Grooming Services"
+6. Activity → "Surgery & More"
+
+Each item: icon text-white/70 + label Inter text-xs text-white/60. Separated by thin vertical dividers (border-r border-white/20). Horizontally scrollable on mobile with no scrollbar visible (overflow-x-auto scrollbar-hide).
+
+### Circular badge (top right of hero)
+Add a decorative circular text badge in the top-right area of the hero (absolute positioned, visible on desktop only — hidden on mobile):
+Circular SVG text path reading: "COMPASSION · TRUST · CARE ·" rotating around a center paw print icon.
+Size: w-24 h-24. Color: text-white/40. This is purely decorative.
+
+### Dog image treatment
+- Use <img src="/hero-dog.png"> with className="w-full h-full object-contain object-bottom"
+- The image should appear to emerge from the bottom of the hero, not float in the middle
+- No border, no shadow, no background behind the image
+- On mobile: hide the dog image entirely (hidden md:block) — the hero becomes single column with text centered
+
+---
+
+## KEEP EVERYTHING ELSE UNCHANGED
+- All other pages untouched
+- All existing colors, fonts, and components unchanged
+- WhatsApp button behavior unchanged
+- Run npm run build — zero errors

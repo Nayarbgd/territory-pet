@@ -17,10 +17,23 @@ import {
   Home,
   ScanLine,
   Zap,
-  ArrowRight
+  ArrowRight,
+  ClipboardList,
+  FlaskConical,
+  Smile,
+  Scissors,
 } from "lucide-react";
 
 const WA_URL = "https://wa.me/971561104747?text=" + encodeURIComponent("Hi! 👋 I'd like to book a consultation at Territory — A Pet Clinic. Can you help me?");
+
+const serviceStrip = [
+  { icon: ClipboardList, label: "Wellness Exams" },
+  { icon: Shield, label: "Vaccinations & Preventive Care" },
+  { icon: FlaskConical, label: "Diagnostics & Lab Work" },
+  { icon: Smile, label: "Dental Care" },
+  { icon: Scissors, label: "Grooming Services" },
+  { icon: Activity, label: "Surgery & More" },
+];
 
 export default function HomePage() {
   return (
@@ -28,51 +41,122 @@ export default function HomePage() {
       <Navbar />
 
       {/* Hero Section */}
-      <section className="relative pt-32 pb-20 md:py-40 bg-foreground overflow-hidden flex items-center min-h-[90vh]">
+      <section className="relative bg-foreground overflow-hidden min-h-screen flex flex-col">
         <div className="absolute inset-0 z-0 bg-paw-pattern" />
-        
-        <div className="container mx-auto px-4 md:px-6 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <div className="text-center lg:text-left">
-              <div className="inline-flex items-center mb-6">
-                <span className="text-[#F0A500] uppercase tracking-widest text-sm font-bold">
-                  Veterinary Care in Dubai
-                </span>
-              </div>
-              
-              <h1 className="font-serif text-5xl md:text-6xl lg:text-7xl text-white mb-6 leading-[1.1]">
-                Your Pet Deserves the Best Care.
-              </h1>
-              
-              <p className="text-lg md:text-xl text-white/80 mb-10 max-w-xl mx-auto lg:mx-0 leading-relaxed font-light">
-                Full-service veterinary hospital for small animals and exotic pets — in the heart of Jumeirah Village Circle.
-              </p>
-              
-              <div className="flex flex-col sm:flex-row items-center gap-4 justify-center lg:justify-start mb-12">
-                <a href={WA_URL} target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto">
-                  <Button className="w-full rounded-full px-8 py-6 bg-primary hover:bg-primary/90 text-white font-medium text-lg border-2 border-primary">
-                    Book a Consultation
-                  </Button>
-                </a>
-                <Link href="/services" className="w-full sm:w-auto">
-                  <Button variant="outline" className="w-full rounded-full px-8 py-6 bg-transparent hover:bg-white/10 text-white border-2 border-white/30 font-medium text-lg">
-                    Our Services
-                  </Button>
-                </Link>
+
+        {/* Decorative circular badge — desktop only */}
+        <div className="hidden lg:flex absolute top-28 right-10 z-20 w-24 h-24 items-center justify-center" aria-hidden="true">
+          <svg viewBox="0 0 96 96" className="w-24 h-24 text-white/30 animate-spin" style={{ animationDuration: "20s" }}>
+            <defs>
+              <path id="circlePath" d="M 48,48 m -34,0 a 34,34 0 1,1 68,0 a 34,34 0 1,1 -68,0" />
+            </defs>
+            <text fontSize="9" fill="currentColor" letterSpacing="3" fontFamily="Inter, sans-serif">
+              <textPath href="#circlePath">COMPASSION · TRUST · CARE · </textPath>
+            </text>
+          </svg>
+          <div className="absolute inset-0 flex items-center justify-center">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5 text-white/30">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/>
+            </svg>
+          </div>
+        </div>
+
+        {/* Main hero content — grows to fill */}
+        <div className="flex-1 flex items-center relative z-10 pt-24 pb-8">
+          <div className="w-full px-6 md:px-12 lg:px-16">
+            <div className="grid grid-cols-1 lg:grid-cols-[55%_45%] gap-0 items-end min-h-[75vh]">
+
+              {/* LEFT: Text content */}
+              <div className="flex flex-col justify-center text-center lg:text-left pb-12 lg:pb-20">
+
+                {/* Info strip */}
+                <div className="flex items-center gap-3 text-white/60 text-sm font-sans mb-8 justify-center lg:justify-start">
+                  <span>Reef Residence – JVC, Dubai</span>
+                  <span className="w-px h-4 bg-white/30" />
+                  <a href="tel:+971561104747" className="hover:text-white/90 transition-colors">+971 56 110 4747</a>
+                </div>
+
+                {/* Headline */}
+                <h1 className="font-serif leading-[1.05] mb-6">
+                  <span className="block text-5xl md:text-6xl lg:text-7xl text-white">Expert Care.</span>
+                  <span className="block text-5xl md:text-6xl lg:text-7xl text-[#F0A500]">Happy Pets.</span>
+                </h1>
+
+                {/* Subheadline */}
+                <p className="text-lg text-white/70 mb-8 max-w-lg mx-auto lg:mx-0 leading-relaxed font-light">
+                  Professional pet care in Dubai with a personal touch. Because they deserve the best.
+                </p>
+
+                {/* Mini trust icons */}
+                <div className="flex items-center gap-8 mb-10 justify-center lg:justify-start">
+                  {[
+                    { icon: Stethoscope, label: "Experienced Veterinarians" },
+                    { icon: Heart, label: "Compassionate Care" },
+                    { icon: Building2, label: "Modern Facilities" },
+                  ].map(({ icon: Icon, label }) => (
+                    <div key={label} className="flex flex-col items-center gap-1.5">
+                      <Icon size={20} className="text-white/60" />
+                      <span className="text-xs text-white/60 font-sans text-center leading-tight max-w-[70px]">{label}</span>
+                    </div>
+                  ))}
+                </div>
+
+                {/* CTA buttons */}
+                <div className="flex flex-col sm:flex-row items-center gap-4 justify-center lg:justify-start">
+                  <a href={WA_URL} target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto">
+                    <Button className="w-full rounded-full px-8 py-6 bg-primary hover:bg-primary/90 text-white font-medium text-lg">
+                      Book a Consultation
+                    </Button>
+                  </a>
+                  <Link href="/services" className="w-full sm:w-auto">
+                    <Button variant="outline" className="w-full rounded-full px-8 py-6 bg-transparent hover:bg-white/10 text-white border-2 border-white/30 font-medium text-lg">
+                      Our Services
+                    </Button>
+                  </Link>
+                </div>
               </div>
 
-              <div className="inline-flex items-center bg-white/10 backdrop-blur-md border border-white/20 rounded-full px-5 py-2 text-white text-sm font-medium">
-                <span className="w-2 h-2 rounded-full bg-[#F0A500] mr-3"></span>
-                JVC, Dubai · Open Daily
+              {/* RIGHT: Dog image — bottom-aligned, flush */}
+              <div className="hidden lg:flex items-end justify-end h-full relative overflow-hidden">
+                <img
+                  src="/hero-dog.png"
+                  alt="Happy dog at Territory Pet Clinic Dubai"
+                  className="w-full max-w-[520px] object-contain object-bottom select-none relative z-0"
+                  style={{
+                    maxHeight: "82vh",
+                    maskImage: "linear-gradient(to left, black 55%, transparent 100%), linear-gradient(to bottom, black 75%, transparent 100%)",
+                    maskComposite: "intersect",
+                    WebkitMaskImage: "linear-gradient(to left, black 55%, transparent 100%), linear-gradient(to bottom, black 75%, transparent 100%)",
+                    WebkitMaskComposite: "source-in",
+                  }}
+                />
+                {/* Extra left edge gradient for extra blending */}
+                <div
+                  className="absolute left-0 top-0 bottom-0 w-56 z-10 pointer-events-none"
+                  style={{ background: "linear-gradient(to right, hsl(220 52% 11%) 30%, transparent 100%)" }}
+                />
               </div>
             </div>
+          </div>
+        </div>
 
-            <div className="hidden lg:block relative h-[600px] w-full rounded-2xl overflow-hidden shadow-2xl">
-              <img 
-                src="https://placehold.co/600x700/1A6FA0/E6F2FA?text=Territory" 
-                alt="Veterinarian examining a dog at Territory Pet Clinic"
-                className="absolute inset-0 w-full h-full object-cover"
-              />
+        {/* Bottom services strip */}
+        <div className="relative z-20 px-4 md:px-8 pb-0 -mb-6">
+          <div className="max-w-6xl mx-auto">
+            <div className="bg-black/40 backdrop-blur-sm rounded-full md:rounded-full rounded-2xl px-6 py-4 overflow-x-auto scrollbar-hide">
+              <div className="flex items-center min-w-max md:min-w-0 md:justify-between gap-0">
+                {serviceStrip.map(({ icon: Icon, label }, i) => (
+                  <div key={label} className="flex items-center">
+                    <div className="flex flex-col items-center gap-1 px-5 md:px-6">
+                      <Icon size={16} className="text-white/70" />
+                      <span className="text-xs text-white/60 font-sans whitespace-nowrap">{label}</span>
+                    </div>
+                    {i < serviceStrip.length - 1 && (
+                      <div className="w-px h-8 bg-white/20 shrink-0" />
+                    )}
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </div>
