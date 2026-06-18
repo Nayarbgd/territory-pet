@@ -152,16 +152,16 @@ export default function HomePage() {
         {/* Bottom services strip */}
         <div className="relative z-20 px-4 md:px-8 pb-0 -mb-6">
           <div className="max-w-6xl mx-auto">
-            <div className="bg-black/40 backdrop-blur-sm rounded-full md:rounded-full rounded-2xl px-6 py-4 overflow-x-auto scrollbar-hide">
+            <div className="bg-white/10 backdrop-blur-sm border border-white/15 rounded-full md:rounded-full rounded-2xl px-6 py-4 overflow-x-auto scrollbar-hide">
               <div className="flex items-center min-w-max md:min-w-0 md:justify-between gap-0">
                 {serviceStrip.map(({ icon: Icon, label }, i) => (
                   <div key={label} className="flex items-center">
                     <div className="flex flex-col items-center gap-1 px-5 md:px-6">
-                      <Icon size={16} className="text-white/70" />
-                      <span className="text-xs text-white/60 font-sans whitespace-nowrap">{label}</span>
+                      <Icon size={16} className="text-white/90" />
+                      <span className="text-xs text-white/80 font-sans whitespace-nowrap">{label}</span>
                     </div>
                     {i < serviceStrip.length - 1 && (
-                      <div className="w-px h-8 bg-white/20 shrink-0" />
+                      <div className="w-px h-8 bg-white/25 shrink-0" />
                     )}
                   </div>
                 ))}
