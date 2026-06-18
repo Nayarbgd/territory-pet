@@ -1,6 +1,6 @@
 {
   "buildCommand": "pnpm --filter @workspace/territory-vet run build",
-  "outputDirectory": "artifacts/territory-vet/dist/public",
+  "outputDirectory": "artifacts/territory-vet/dist",
   "installCommand": "pnpm install",
   "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
 }
