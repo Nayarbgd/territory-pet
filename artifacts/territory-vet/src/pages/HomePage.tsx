@@ -70,25 +70,25 @@ export default function HomePage() {
               <div className="flex flex-col justify-center text-center lg:text-left pb-12 lg:pb-20">
 
                 {/* Info strip */}
-                <div className="flex items-center gap-3 text-white/60 text-sm font-sans mb-8 justify-center lg:justify-start">
+                <div className="flex items-center gap-2 text-white/60 text-xs sm:text-sm font-sans mb-6 md:mb-8 justify-center lg:justify-start flex-wrap">
                   <span>Reef Residence – JVC, Dubai</span>
                   <span className="w-px h-4 bg-white/30" />
                   <a href="tel:+971561104747" className="hover:text-white/90 transition-colors">+971 56 110 4747</a>
                 </div>
 
                 {/* Headline */}
-                <h1 className="font-serif leading-[1.05] mb-6">
-                  <span className="block text-5xl md:text-6xl lg:text-7xl text-white">Expert Care.</span>
-                  <span className="block text-5xl md:text-6xl lg:text-7xl text-[#F0A500]">Happy Pets.</span>
+                <h1 className="font-serif leading-[1.05] mb-5 md:mb-6">
+                  <span className="block text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-white">Expert Care.</span>
+                  <span className="block text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-[#F0A500]">Happy Pets.</span>
                 </h1>
 
                 {/* Subheadline */}
-                <p className="text-lg text-white/70 mb-8 max-w-lg mx-auto lg:mx-0 leading-relaxed font-light">
+                <p className="text-base md:text-lg text-white/70 mb-7 md:mb-8 max-w-lg mx-auto lg:mx-0 leading-relaxed font-light">
                   Professional pet care in Dubai with a personal touch. Because they deserve the best.
                 </p>
 
                 {/* Mini trust icons */}
-                <div className="flex items-center gap-8 mb-10 justify-center lg:justify-start">
+                <div className="flex items-center gap-5 sm:gap-8 mb-8 md:mb-10 justify-center lg:justify-start">
                   {[
                     { icon: Stethoscope, label: "Experienced Veterinarians" },
                     { icon: Heart, label: "Compassionate Care" },
@@ -172,9 +172,9 @@ export default function HomePage() {
       </section>
 
       {/* Trust Bar */}
-      <section className="py-12 bg-white border-b border-border">
+      <section className="py-10 md:py-12 bg-white border-b border-border">
         <div className="container mx-auto px-4 md:px-6">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
             {[
               {
                 icon: Heart,
@@ -197,12 +197,13 @@ export default function HomePage() {
                 desc: "Serving JVC and beyond"
               }
             ].map((item, i) => (
-              <div key={i} className="flex flex-col items-center sm:items-start text-center sm:text-left">
-                <div className="w-12 h-12 rounded-full bg-muted flex items-center justify-center text-primary mb-4">
-                  <item.icon size={24} />
+              <div key={i} className="flex flex-col items-center text-center">
+                <div className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-muted flex items-center justify-center text-primary mb-3 md:mb-4">
+                  <item.icon size={20} className="md:hidden" />
+                  <item.icon size={24} className="hidden md:block" />
                 </div>
-                <h3 className="font-bold text-card-foreground mb-1">{item.title}</h3>
-                <p className="text-sm text-muted-foreground">{item.desc}</p>
+                <h3 className="font-bold text-card-foreground text-sm md:text-base mb-1">{item.title}</h3>
+                <p className="text-xs md:text-sm text-muted-foreground">{item.desc}</p>
               </div>
             ))}
           </div>
@@ -210,7 +211,7 @@ export default function HomePage() {
       </section>
 
       {/* Services Preview */}
-      <section className="py-24 bg-background">
+      <section className="py-16 md:py-24 bg-background">
         <div className="container mx-auto px-4 md:px-6">
           <SectionTitle 
             title="Everything Your Pet Needs" 
@@ -218,7 +219,7 @@ export default function HomePage() {
             centered
           />
           
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 mb-10 md:mb-12">
             <ServiceCard 
               icon={Stethoscope}
               title="Consultations"
@@ -263,29 +264,29 @@ export default function HomePage() {
       </section>
 
       {/* Why Territory Section */}
-      <section className="py-24 bg-foreground text-white">
+      <section className="py-16 md:py-24 bg-foreground text-white">
         <div className="container mx-auto px-4 md:px-6">
           <SectionTitle 
             title="Why Pet Owners Choose Territory" 
             lightText
           />
           
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-12 mt-12 border-t border-white/10 pt-12">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12 mt-10 md:mt-12 border-t border-white/10 pt-10 md:pt-12">
             <div>
-              <h3 className="text-2xl font-serif mb-4 text-[#F0A500]">Exotic Pet Specialists</h3>
-              <p className="text-white/80 leading-relaxed text-lg font-light">
+              <h3 className="text-xl md:text-2xl font-serif mb-3 md:mb-4 text-[#F0A500]">Exotic Pet Specialists</h3>
+              <p className="text-white/80 leading-relaxed text-base md:text-lg font-light">
                 We treat rabbits, birds, reptiles, and other exotic animals alongside dogs and cats.
               </p>
             </div>
             <div>
-              <h3 className="text-2xl font-serif mb-4 text-[#F0A500]">House Calls in Dubai</h3>
-              <p className="text-white/80 leading-relaxed text-lg font-light">
+              <h3 className="text-xl md:text-2xl font-serif mb-3 md:mb-4 text-[#F0A500]">House Calls in Dubai</h3>
+              <p className="text-white/80 leading-relaxed text-base md:text-lg font-light">
                 We come to you when bringing your pet in is difficult. Available across Dubai.
               </p>
             </div>
             <div>
-              <h3 className="text-2xl font-serif mb-4 text-[#F0A500]">Modern Facilities</h3>
-              <p className="text-white/80 leading-relaxed text-lg font-light">
+              <h3 className="text-xl md:text-2xl font-serif mb-3 md:mb-4 text-[#F0A500]">Modern Facilities</h3>
+              <p className="text-white/80 leading-relaxed text-base md:text-lg font-light">
                 Fully equipped with digital X-ray, ultrasound, surgery suites, and an ICU.
               </p>
             </div>
@@ -294,14 +295,14 @@ export default function HomePage() {
       </section>
 
       {/* Testimonials */}
-      <section className="py-24 bg-background">
+      <section className="py-16 md:py-24 bg-background">
         <div className="container mx-auto px-4 md:px-6">
           <SectionTitle 
             title="What Pet Owners Say" 
             centered
           />
           
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 mt-10 md:mt-12">
             <TestimonialCard 
               quote="Territory took amazing care of our cat after an emergency. The team was calm, professional and so kind. We couldn't be more grateful."
               name="Sarah M."

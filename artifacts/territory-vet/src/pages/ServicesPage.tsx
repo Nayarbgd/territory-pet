@@ -62,7 +62,7 @@ export default function ServicesPage() {
       <Navbar />
 
       {/* Page Hero */}
-      <section className="pt-40 pb-20 bg-background">
+      <section className="pt-28 md:pt-40 pb-12 md:pb-20 bg-background">
         <div className="container mx-auto px-4 md:px-6 text-center max-w-4xl">
           <SectionTitle 
             eyebrow="Our Services"
@@ -74,8 +74,8 @@ export default function ServicesPage() {
       </section>
 
       {/* Services List */}
-      <section className="py-12 bg-white">
-        <div className="container mx-auto px-4 md:px-6 max-w-6xl">
+      <section className="py-8 md:py-12 bg-white">
+        <div className="container mx-auto px-0 md:px-6 max-w-6xl">
           <div className="space-y-0">
             {services.map((service, index) => (
               <div 
@@ -84,19 +84,18 @@ export default function ServicesPage() {
                   index % 2 !== 0 ? "md:flex-row-reverse" : ""
                 } border-b border-border last:border-0`}
               >
-                <div className="md:w-1/2 p-8 md:p-16 flex flex-col justify-center">
-                  <div className="text-[#F0A500] font-mono text-sm font-bold mb-4 tracking-widest">
+                <div className="md:w-1/2 p-6 sm:p-8 md:p-12 lg:p-16 flex flex-col justify-center">
+                  <div className="text-[#F0A500] font-mono text-sm font-bold mb-3 tracking-widest">
                     {String(index + 1).padStart(2, '0')}
                   </div>
-                  <h3 className="font-serif text-3xl md:text-4xl text-card-foreground mb-6">
+                  <h3 className="font-serif text-2xl sm:text-3xl md:text-4xl text-card-foreground mb-4 md:mb-6">
                     {service.title}
                   </h3>
-                  <p className="text-muted-foreground text-lg leading-relaxed font-light">
+                  <p className="text-muted-foreground text-base md:text-lg leading-relaxed font-light">
                     {service.desc}
                   </p>
                 </div>
                 <div className="md:w-1/2 bg-muted hidden md:flex items-center justify-center p-12">
-                   {/* Abstract representation of the service instead of actual photos for this build */}
                    <div className="w-full h-full min-h-[300px] rounded-xl bg-primary/5 flex items-center justify-center border border-primary/10 relative overflow-hidden">
                       <div className="absolute inset-0 bg-paw-pattern opacity-30"></div>
                       <span className="font-serif text-primary/20 text-8xl font-bold tracking-tighter">

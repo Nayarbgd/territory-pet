@@ -14,16 +14,16 @@ export function CTABanner({
   buttonText = "Book a Consultation",
 }: CTABannerProps) {
   return (
-    <section className="bg-primary text-white py-20 px-4">
+    <section className="bg-primary text-white py-16 md:py-20 px-4">
       <div className="container mx-auto max-w-4xl text-center">
-        <h2 className="font-serif text-4xl md:text-5xl lg:text-6xl mb-6 leading-tight">
+        <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-6xl mb-5 md:mb-6 leading-tight">
           {title}
         </h2>
-        <p className="text-xl md:text-2xl text-white/90 mb-10 max-w-2xl mx-auto font-light leading-relaxed">
+        <p className="text-lg md:text-xl text-white/90 mb-8 md:mb-10 max-w-2xl mx-auto font-light leading-relaxed">
           {subtitle}
         </p>
         <a href={WA_URL} target="_blank" rel="noopener noreferrer">
-          <Button className="bg-white text-primary hover:bg-white/90 rounded-full px-10 py-7 text-lg font-semibold transition-transform hover:scale-105">
+          <Button className="bg-white text-primary hover:bg-white/90 rounded-full px-8 md:px-10 py-6 md:py-7 text-base md:text-lg font-semibold transition-transform hover:scale-105 min-h-[56px]">
             {buttonText}
           </Button>
         </a>

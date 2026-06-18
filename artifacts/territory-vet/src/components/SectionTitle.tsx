@@ -14,14 +14,14 @@ export function SectionTitle({
   lightText = false,
 }: SectionTitleProps) {
   return (
-    <div className={`mb-12 ${centered ? "text-center mx-auto" : ""} max-w-3xl`}>
+    <div className={`mb-10 md:mb-12 ${centered ? "text-center mx-auto" : ""} max-w-3xl`}>
       {eyebrow && (
-        <div className="text-[#F0A500] uppercase tracking-widest text-sm font-bold mb-3">
+        <div className="text-[#F0A500] uppercase tracking-widest text-xs md:text-sm font-bold mb-3">
           {eyebrow}
         </div>
       )}
       <h2
-        className={`font-serif text-4xl md:text-5xl lg:text-6xl mb-4 leading-tight ${
+        className={`font-serif text-3xl sm:text-4xl md:text-5xl lg:text-6xl mb-4 leading-tight ${
           lightText ? "text-white" : "text-card-foreground"
         }`}
       >
@@ -29,7 +29,7 @@ export function SectionTitle({
       </h2>
       {subtitle && (
         <p
-          className={`text-lg md:text-xl leading-relaxed ${
+          className={`text-base md:text-lg leading-relaxed ${
             lightText ? "text-white/80" : "text-muted-foreground"
           }`}
         >
