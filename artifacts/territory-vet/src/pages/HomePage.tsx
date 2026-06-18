@@ -118,17 +118,32 @@ export default function HomePage() {
 
               {/* RIGHT: Dog image — bottom-aligned, flush */}
               <div className="hidden lg:flex items-end justify-center h-full relative overflow-hidden">
-                <img
-                  src="/hero-dog.png"
-                  alt="Happy dog at Territory Pet Clinic Dubai"
-                  className="select-none relative z-0"
-                  style={{
-                    maxHeight: "82vh",
-                    width: "auto",
-                    objectFit: "contain",
-                    objectPosition: "center bottom",
-                  }}
-                />
+                <div className="relative flex items-end justify-center" style={{ maxHeight: "82vh" }}>
+                  <img
+                    src="/hero-dog.png"
+                    alt="Happy dog at Territory Pet Clinic Dubai"
+                    className="select-none block"
+                    style={{
+                      maxHeight: "82vh",
+                      width: "auto",
+                      filter: [
+                        "brightness(0.88)",
+                        "contrast(1.06)",
+                        "saturate(0.78)",
+                        "drop-shadow(0px 28px 48px rgba(10, 22, 60, 0.72))",
+                        "drop-shadow(0px 8px 20px rgba(30, 60, 120, 0.35))",
+                      ].join(" "),
+                    }}
+                  />
+                  {/* Bottom fade — blends dog into hero bg */}
+                  <div
+                    className="absolute inset-x-0 bottom-0 pointer-events-none z-10"
+                    style={{
+                      height: "28%",
+                      background: "linear-gradient(to top, hsl(220 52% 11%) 0%, transparent 100%)",
+                    }}
+                  />
+                </div>
               </div>
             </div>
           </div>
