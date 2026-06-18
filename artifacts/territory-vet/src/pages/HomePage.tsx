@@ -61,10 +61,10 @@ export default function HomePage() {
           </div>
         </div>
 
-        {/* Main hero content — grows to fill */}
-        <div className="flex-1 flex items-center relative z-10 pt-24 pb-8">
+        {/* Main hero content — grows to fill, pb-28 reserves space for the absolute strip */}
+        <div className="flex-1 flex items-center relative z-10 pt-24 pb-28">
           <div className="w-full px-6 md:px-12 lg:px-16">
-            <div className="grid grid-cols-1 lg:grid-cols-[55%_45%] gap-0 items-end min-h-[75vh]">
+            <div className="grid grid-cols-1 lg:grid-cols-[55%_45%] gap-0 items-end min-h-[50vh]">
 
               {/* LEFT: Text content */}
               <div className="flex flex-col justify-center text-center lg:text-left pb-12 lg:pb-20">
@@ -149,8 +149,8 @@ export default function HomePage() {
           </div>
         </div>
 
-        {/* Bottom services strip */}
-        <div className="relative z-20 px-4 md:px-8 pb-0 -mb-6">
+        {/* Bottom services strip — absolutely pinned so it's always fully visible */}
+        <div className="absolute bottom-14 left-4 right-4 md:left-8 md:right-8 z-20">
           <div className="max-w-6xl mx-auto">
             <div className="bg-white/10 backdrop-blur-sm border border-white/15 rounded-full md:rounded-full rounded-2xl px-6 py-4 overflow-x-auto scrollbar-hide">
               <div className="flex items-center min-w-max md:min-w-0 md:justify-between gap-0">
