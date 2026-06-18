@@ -1,0 +1,317 @@
+Build a complete multi-page veterinary clinic website for "Territory — A Pet Clinic" located in Dubai (JVC). The site must be production-ready and deploy without errors to Vercel.
+
+---
+
+## TECH STACK & DEPLOYMENT REQUIREMENTS
+
+- Framework: Next.js 14 (App Router)
+- Styling: Tailwind CSS only
+- Language: TypeScript
+- All content hardcoded — no database, no CMS
+- Images: use https://placehold.co for placeholders (no local image files except logo)
+- No environment variables required
+- Package manager: npm
+- Do NOT use next/image with external domains — use <img> tags with Tailwind classes
+- Google Fonts via next/font/google only (no @import in CSS)
+- npm run build must complete with zero errors
+
+---
+
+## DESIGN SYSTEM
+
+### Concept
+"Clinical warmth" — the visual tension between medical precision and emotional warmth for pet owners. Clean, trustworthy, but never cold. Think premium private clinic, not municipal shelter.
+
+### Color Palette
+- Background: #F7F9F8 (very light cool-white with a green tint)
+- Surface: #FFFFFF
+- Primary text: #0D1F1A (near-black with green undertone)
+- Secondary text: #4A6560 (muted teal-green)
+- Accent: #1A6B5A (deep teal-green — trust, health, nature)
+- Accent light: #E8F5F1 (soft mint for backgrounds/cards)
+- Accent hover: #155749
+- Warm highlight: #F0A500 (amber — warmth, care, love for pets)
+- Divider: #DDE8E5
+- Dark (footer/hero overlay): #0D1F1A
+
+### Typography (Google Fonts)
+- Display: "DM Serif Display" — for hero headlines and section titles. Elegant, editorial, warm
+- Body: "Inter" — clean, readable, modern for all body text
+- Type scale:
+  - Hero headline: text-5xl md:text-7xl font-dm-serif
+  - Section titles: text-3xl md:text-4xl font-dm-serif
+  - Card titles: text-xl font-semibold font-inter
+  - Body: text-base font-inter leading-relaxed
+  - Labels / eyebrows: text-xs uppercase tracking-widest font-inter
+
+### Signature Design Element
+A very subtle repeating SVG pattern of small paw prints at 4% opacity used as background texture on the hero section — reinforces the pet identity without being childish or kitschy.
+
+### UI Rules
+- Border radius: rounded-2xl for cards, rounded-full for badges/pills
+- Shadows: shadow-sm for cards, no heavy shadows
+- Icons: lucide-react for all icons
+- Spacing rhythm: 8px base (Tailwind)
+- Accent amber (#F0A500) used ONLY for emotional highlights — never for backgrounds
+- No dark mode required
+
+---
+
+## SITE STRUCTURE
+
+Pages:
+1. `/` — Homepage
+2. `/services` — All services
+3. `/about` — About the clinic
+4. `/contact` — Contact & location
+
+Navbar links (left to right): HOME · SERVICES · ABOUT · CONTACT
+CTA button (rightmost): "Book a Consultation" — links to /contact
+Mobile: hamburger drawer, CTA inside drawer
+
+---
+
+## PAGE CONTENT
+
+### 1. HOMEPAGE (`/`)
+
+**Hero Section:**
+- Full-width, min-h-screen
+- Background: #0D1F1A (dark) with the paw print SVG texture at 4% opacity on top
+- Two-column layout on desktop:
+  - LEFT (55%): all text, left-aligned
+  - RIGHT (45%): empty — reserved for a hero image (placeholder for now)
+- Eyebrow label (accent amber, uppercase, tracking-widest, text-sm): "Veterinary Care in Dubai"
+- Headline (DM Serif, text-5xl md:text-7xl, text-white):
+  "Your Pet Deserves the Best Care."
+- Subheadline (Inter, text-lg, text-white/70):
+  "Full-service veterinary hospital for small animals and exotic pets — in the heart of Jumeirah Village Circle."
+- Two CTAs:
+  - Primary: "Book a Consultation" — bg-[#1A6B5A] text-white
+  - Secondary: "Our Services" — border-white text-white hover:bg-white/10
+- Small trust badge below CTAs: white pill with amber dot — "📍 JVC, Dubai · Open Daily"
+- On mobile: single column, text centered, min-h-[100svh]
+
+**Trust Bar (below hero, white background):**
+4 items in a row (2x2 on mobile):
+- 🐾 Small Animals & Exotics
+- 🏥 Full-Service Hospital
+- 🚗 House Calls Available  
+- ⭐ Trusted by Dubai Pet Owners
+
+Each item: icon (lucide or inline SVG) + bold label + small description text
+
+**Services Preview Section:**
+Title (DM Serif): "Everything Your Pet Needs"
+Subtitle: "From routine check-ups to complex surgeries — we handle it all."
+Grid: 3 columns desktop, 2 tablet, 1 mobile
+Show 6 service cards:
+
+1. Consultations
+   Icon: Stethoscope (lucide)
+   "Expert veterinary consultations for every stage of your pet's life."
+
+2. Surgeries
+   Icon: Activity (lucide)
+   "Eye, orthopedic, dental, spay, neuter, C-section and more."
+
+3. Vaccinations
+   Icon: Shield (lucide)
+   "Protect your pet with up-to-date vaccines tailored to their needs."
+
+4. House Calls
+   Icon: Home (lucide)
+   "Can't make it in? Our vets come to you — anywhere in Dubai."
+
+5. X-Rays & Diagnostics
+   Icon: ScanLine (lucide)
+   "On-site imaging, blood work, urinalysis and full diagnostics."
+
+6. Emergency Care
+   Icon: Zap (lucide)
+   "24/7 emergency team and ICU ready when every second counts."
+
+Each card: bg-[#E8F5F1] rounded-2xl p-6. Icon in accent teal. Card title in DM Serif text-xl. Description in Inter text-sm text-[#4A6560].
+CTA link below grid: "See All Services →" linking to /services
+
+**Why Territory Section:**
+Background: #0D1F1A (dark), text white
+3 columns (1 on mobile):
+
+- "Exotic Pet Specialists" — "We treat rabbits, birds, reptiles, and other exotic animals alongside dogs and cats."
+- "House Calls in Dubai" — "We come to you when bringing your pet in is difficult. Available across Dubai."
+- "Modern Facilities" — "Fully equipped with digital X-ray, ultrasound, surgery suites, and an ICU."
+
+**Testimonials Section (3 cards):**
+Title: "What Pet Owners Say"
+Cards with quote, owner name, pet type, 5 stars:
+
+1. "Territory took amazing care of our cat after an emergency. The team was calm, professional and so kind. We couldn't be more grateful."
+   — Sarah M. · Cat owner, JVC
+
+2. "They came to our home for our rabbit's check-up. I was amazed — professional, gentle, and thorough. Highly recommend."
+   — Khalid R. · Rabbit owner, Dubai Marina
+
+3. "Best vet clinic we've found in Dubai. They really take time to explain everything and the clinic is spotless."
+   — Priya N. · Dog owner, JLT
+
+**CTA Banner:**
+Background: #1A6B5A, text white
+Headline: "Ready to give your pet the care they deserve?"
+Subtext: "Book a consultation or call us — we're here for you and your furry family."
+Button: "Book a Consultation" — white bg, teal text → links to /contact
+
+---
+
+### 2. SERVICES PAGE (`/services`)
+
+Hero: light background, centered
+- Eyebrow: "Our Services"
+- Headline (DM Serif): "Comprehensive Care for Every Animal"
+- Subtitle: "From routine wellness to complex surgery — all under one roof in JVC, Dubai."
+
+Services in full detail — display as alternating left/right layout (text left, icon/accent right) on desktop, stacked on mobile. Each service gets:
+- Service name (DM Serif h2)
+- Full description
+- Subtle divider between services
+
+Services list:
+
+**Consultations**
+Expert veterinary consultations tailored to every pet. Whether it's a routine wellness check or a complex health concern, our team of highly skilled vets listens carefully and provides thorough, personalised care. Every pet is a unique member of your family — and we treat them that way.
+
+**Pet Surgeries**
+We perform a wide range of surgical procedures including eye surgery, bone fractures, castration, spay surgery, C-section, amputation, orthopedic surgeries, cherry eye, entropion and ectropion correction, cataract surgery, cryptorchidism, ear hematoma, and exploratory surgery. Every procedure is performed with the highest safety standards.
+
+**Vaccinations**
+Vaccinations are one of the most important things you can do for your pet. Our vets will assess your pet's lifestyle and health to recommend a tailored vaccination schedule — protecting them from dangerous and preventable diseases.
+
+**House Calls**
+We understand that transporting a pet isn't always easy. Our vets are available to visit you at home across Dubai — providing the same quality of care in a familiar, stress-free environment for your pet.
+
+**X-Rays & Diagnostics**
+Our clinic is equipped with digital X-ray, ultrasound imaging, blood work analysis, urinalysis, and stool culture testing. Fast, accurate diagnostics mean faster answers and better care for your pet.
+
+**Hospitalization**
+When your pet needs extended monitoring or treatment, our in-patient hospitalization unit provides continuous care in a calm, safe environment. Our team monitors vitals, administers treatment, and keeps you updated throughout.
+
+**Emergency Care**
+Emergencies don't wait — and neither do we. Our dedicated emergency team and fully equipped ICU are ready to handle accidents, toxic ingestion, breathing difficulties, and all critical situations around the clock.
+
+**Flea & Tick Control**
+We offer comprehensive flea and tick control programs to protect your pets year-round — treating both the animal and advising on home environment management.
+
+**Microchipping & Travel Certificates**
+We offer microchip implantation and official travel certificates so your pet can travel safely and legally. Required documentation for UAE travel and international relocation handled in-clinic.
+
+**Pet Hotel (Boarding)**
+Safe, comfortable boarding for your pet when you're away. Our pet hotel provides attentive care, regular feeding, and daily interaction in a clean, supervised environment.
+
+Bottom of page: CTA banner same as homepage.
+
+---
+
+### 3. ABOUT PAGE (`/about`)
+
+**Hero:**
+- Eyebrow: "About Territory"
+- Headline (DM Serif): "A Team That Truly Cares."
+- No background image — just #F7F9F8 with generous padding
+
+**Mission block (2-column desktop):**
+LEFT — large pull quote in DM Serif italic, accent teal:
+"We're here to make the world a better place for your furry friends."
+
+RIGHT — body text (Inter):
+"Territory is a full-service veterinary hospital dedicated to comprehensive medical, surgical, and dental care for small animals and exotic pets. Located in Jumeirah Village Circle, Dubai, we combine clinical expertise with genuine warmth — because we believe great pet care starts with great relationships.
+
+Our team of experienced veterinarians and support staff are committed to providing the highest global standards of care, from your pet's first vaccine to their most complex surgery."
+
+**What We Offer block:**
+3-column icon grid (same style as homepage trust bar):
+Small Animals · Exotic Pets · Surgery · Diagnostics · House Calls · Boarding
+
+**Location & Hours block (2-column):**
+LEFT:
+- Address: Reef Residence, Shop 5, Street 5, Al Barsha South Fourth, Jumeirah Village Circle, Dubai, UAE
+- Phone: +971 56 110 4747
+- Website: territory-uae.com
+
+Hours:
+- Saturday – Thursday: 9:00 AM – 9:00 PM
+- Friday: 10:00 AM – 6:00 PM
+
+RIGHT: Google Maps embed (no API key):
+<iframe src="https://maps.google.com/maps?q=25.0500,55.2100&z=15&output=embed" width="100%" height="350" style={{border:0}} allowFullScreen loading="lazy" title="Territory Pet Clinic JVC Dubai" />
+Note: use approximate JVC coordinates — 25.0500, 55.2100
+
+---
+
+### 4. CONTACT PAGE (`/contact`)
+
+Headline: "Get in Touch"
+Subtitle: "We're here for you and your pet — reach out any time."
+
+Two-column layout desktop (stack on mobile):
+
+LEFT column:
+- Address block with MapPin icon
+- Phone with Phone icon: +971 56 110 4747
+- Hours with Clock icon (same as above)
+- "Get Directions" button → https://maps.google.com/maps?q=Territory+Pet+Clinic+JVC+Dubai
+- Note: "For urgent cases, call us directly. Our emergency line is always open."
+
+RIGHT column:
+- Google Maps iframe (same as About page)
+
+---
+
+## FOOTER
+
+Background: #0D1F1A
+Text: #F7F9F8
+
+- Logo: "territory" in DM Serif + "a Pet Clinic" in Inter text-sm below (same lockup as Instagram profile)
+- Tagline: "Full-service veterinary care · Jumeirah Village Circle, Dubai"
+- Links: Services · About · Contact
+- Phone: +971 56 110 4747
+- Instagram: @territory_dubai_apetclinic
+- Copyright: © 2026 Territory — A Pet Clinic. All Rights Reserved.
+
+---
+
+## COMPONENT ARCHITECTURE
+
+Create these reusable components:
+- `Navbar.tsx` — sticky, mobile hamburger, scroll state
+- `Footer.tsx`
+- `ServiceCard.tsx` — icon, title, description
+- `TestimonialCard.tsx` — quote, name, pet type, stars
+- `SectionTitle.tsx` — eyebrow + headline + optional subtitle
+- `CTABanner.tsx` — reusable green CTA banner
+
+---
+
+## PERFORMANCE & ACCESSIBILITY
+
+- All tap targets min 44x44px
+- Semantic HTML: nav, main, section, article, footer
+- All images have alt text
+- Color contrast min 4.5:1
+- Focus rings visible
+- prefers-reduced-motion respected
+- No horizontal scroll at 375px
+- viewport meta present
+
+---
+
+## DEPLOYMENT CHECKLIST
+
+Before finishing:
+- [ ] npm run build — zero errors, zero TypeScript errors
+- [ ] No hardcoded API keys
+- [ ] Google Maps uses output=embed (no API key)
+- [ ] All imports match exact filename casing (Linux-safe)
+- [ ] All 4 pages load without console errors
+- [ ] Mobile layout tested at 375px
+- [ ] No process.env references without fallbacks

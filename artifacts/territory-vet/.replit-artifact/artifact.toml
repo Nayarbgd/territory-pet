@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Territory — A Pet Clinic"
+version = "1.0.0"
+id = "artifacts/territory-vet"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 24116
+
+[services.development]
+run = "pnpm --filter @workspace/territory-vet run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/territory-vet", "run", "build" ]
+publicDir = "artifacts/territory-vet/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "24116"
+BASE_PATH = "/"
